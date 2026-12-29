@@ -1,0 +1,3522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VASUQ — A Story of Nature’s True Wealth</title>
+  <meta name="description" content="VASUQ is a premium Indian food brand rooted in nature: Diwali delicacies, ready-to-eat snacks, ready-to-cook blends, and stone-milled flours." />
+
+  <!-- Typography: Fontshare Zodiak (800, 900) & Satoshi (500, 700) with Google Fonts Fallback -->
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=zodiak@800,900&f[]=satoshi@500,700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&family=Playfair+Display:wght@900&display=swap" rel="stylesheet" />
+
+  <!-- GSAP 3.13+ & Lenis Smooth Scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & STRICT SCALE
+       ========================================================================== */
+    :root {
+      /* Palette */
+      --black: #0C0B09;
+      --ivory: #F6F1E6;
+      --gold: #C9A04E;
+      --maroon: #4A0E12;
+      --forest: #0F2E22;
+
+      /* Hairline Borders */
+      --line-dark: rgba(246, 241, 230, 0.16);
+      --line-light: rgba(12, 11, 9, 0.16);
+      --line-gold: rgba(201, 160, 78, 0.45);
+
+      /* Strict Spacing Scale (ONLY 8, 16, 24, 40, 64, 104, 168px) */
+      --s-1: 8px;
+      --s-2: 16px;
+      --s-3: 24px;
+      --s-4: 40px;
+      --s-5: 64px;
+      --s-6: 104px;
+      --s-7: 168px;
+
+      /* Typography */
+      --font-display: 'Zodiak', 'Playfair Display', Georgia, serif;
+      --font-body: 'Satoshi', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Fluid Type Scale */
+      --t-display: clamp(3.2rem, 15vw, 18rem);
+      --t-section: clamp(48px, 7.5vw, 128px);
+      --t-product: clamp(26px, 2.8vw, 44px);
+      --t-body: clamp(17px, 1.15vw, 19px);
+      --t-ui: clamp(15px, 1vw, 18px);
+
+      /* Radii & Motion */
+      --radius-ctrl: 2px;
+      --btn-speed: 0.18s;
+      --nav-height: 72px;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--black);
+      color: var(--ivory);
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: var(--t-body);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    body {
+      background-color: var(--black);
+      color: var(--ivory);
+      overflow-x: clip;
+      min-height: 100svh;
+    }
+
+    body.no-scroll {
+      overflow: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      border-radius: 0;
+      user-select: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Accessible Focus Visible */
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    /* ==========================================================================
+       3. TYPOGRAPHY UTILITIES
+       ========================================================================== */
+    .t-display {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: var(--t-display);
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+
+    .t-section {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: var(--t-section);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+
+    .t-product {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: var(--t-product);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+
+    .t-body {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: var(--t-body);
+      line-height: 1.55;
+      letter-spacing: 0;
+    }
+
+    .t-ui {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--t-ui);
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+    }
+
+    .t-eyebrow {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1.2;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .text-gold {
+      color: var(--gold);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1680px;
+      margin: 0 auto;
+      padding-left: var(--s-3);
+      padding-right: var(--s-3);
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-left: var(--s-4);
+        padding-right: var(--s-4);
+      }
+    }
+
+    @media (min-width: 1280px) {
+      .container {
+        padding-left: var(--s-5);
+        padding-right: var(--s-5);
+      }
+    }
+
+    /* ==========================================================================
+       4. BUTTONS (52px min-height, 2px radius, 0.18s response, all states)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--s-1);
+      min-height: 52px;
+      min-width: 44px;
+      padding: 0 var(--s-4);
+      border-radius: var(--radius-ctrl);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--t-ui);
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      transition: transform var(--btn-speed) ease, background-color var(--btn-speed) ease, color var(--btn-speed) ease, border-color var(--btn-speed) ease, opacity var(--btn-speed) ease;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background-color: var(--gold);
+      color: var(--black);
+      border: 1px solid var(--gold);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: #d7b161;
+      border-color: #d7b161;
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--ivory);
+      border: 1px solid var(--line-dark);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-secondary:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .theme-ivory .btn-secondary {
+      color: var(--black);
+      border-color: var(--line-light);
+    }
+
+    .theme-ivory .btn-secondary:hover:not(:disabled) {
+      border-color: var(--black);
+      background-color: var(--black);
+      color: var(--ivory);
+    }
+
+    .btn:disabled,
+    .btn[aria-disabled="true"] {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn.is-loading {
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    /* ==========================================================================
+       5. PHOTOGRAPHY GRADING (Static CSS — warm side-light, deep shadows)
+       ========================================================================== */
+    .photo-frame {
+      position: relative;
+      overflow: hidden;
+      background-color: #141210;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* Static grading only — never animated */
+      filter: contrast(1.08) saturate(1.06) sepia(0.08) brightness(0.92);
+      will-change: transform;
+    }
+
+    .photo-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(125deg, rgba(201, 160, 78, 0.08) 0%, rgba(12, 11, 9, 0.0) 42%, rgba(12, 11, 9, 0.55) 100%),
+        linear-gradient(to top, rgba(12, 11, 9, 0.65) 0%, rgba(12, 11, 9, 0) 45%);
+    }
+
+    .photo-ratio-4-5 {
+      aspect-ratio: 4 / 5;
+    }
+
+    .rep-label {
+      position: absolute;
+      bottom: var(--s-2);
+      left: var(--s-2);
+      z-index: 3;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(246, 241, 230, 0.78);
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       6. OPENING PRELOADER
+       ========================================================================== */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      pointer-events: auto;
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+    }
+
+    #preloader.is-done {
+      display: none;
+      pointer-events: none;
+    }
+
+    .preloader-half {
+      background-color: var(--black);
+      width: 100%;
+      height: 100%;
+      will-change: transform;
+    }
+
+    .preloader-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .preloader-word {
+      display: flex;
+      overflow: hidden;
+      padding: var(--s-1) 0;
+    }
+
+    .preloader-letter {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(3.5rem, 12vw, 11rem);
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+      color: var(--ivory);
+      display: inline-block;
+      transform: translateY(115%);
+      will-change: transform;
+    }
+
+    #preloader-skip {
+      position: absolute;
+      bottom: var(--s-4);
+      right: var(--s-4);
+      z-index: 5;
+      pointer-events: auto;
+      min-height: 44px;
+      padding: 0 var(--s-3);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-ctrl);
+      color: var(--ivory);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    #preloader-skip:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* ==========================================================================
+       7. MAROON PAGE CURTAIN TRANSITION
+       ========================================================================== */
+    #page-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background-color: var(--maroon);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--s-4);
+      pointer-events: none;
+      transform: translateY(100%);
+      will-change: transform;
+    }
+
+    #page-curtain-title {
+      color: var(--ivory);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(24px);
+      will-change: transform, opacity;
+    }
+
+    /* ==========================================================================
+       8. NAVIGATION
+       ========================================================================== */
+    #site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      z-index: 500;
+      border-bottom: 1px solid var(--line-dark);
+      background-color: rgba(12, 11, 9, 0.92);
+      color: var(--ivory);
+      transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+      will-change: transform;
+    }
+
+    #site-nav.is-hidden {
+      transform: translateY(-100%);
+    }
+
+    #site-nav.nav-light {
+      background-color: rgba(246, 241, 230, 0.94);
+      color: var(--black);
+      border-bottom-color: var(--line-light);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-3);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: var(--s-4);
+    }
+
+    @media (min-width: 960px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      position: relative;
+      transition: color var(--btn-speed) ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 8px;
+      height: 1px;
+      background-color: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.is-active::after {
+      transform: scaleX(1);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--s-2);
+    }
+
+    #cart-trigger {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 var(--s-2);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-ctrl);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s-1);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: border-color var(--btn-speed) ease, color var(--btn-speed) ease;
+    }
+
+    #site-nav.nav-light #cart-trigger {
+      border-color: var(--line-light);
+    }
+
+    #cart-trigger:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .cart-count-mask {
+      display: inline-block;
+      height: 1.2em;
+      overflow: hidden;
+      min-width: 1.4em;
+      text-align: center;
+    }
+
+    .cart-count-num {
+      display: inline-block;
+      will-change: transform;
+    }
+
+    #mobile-menu-btn {
+      min-height: 44px;
+      min-width: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-ctrl);
+      padding: 0 var(--s-2);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    #site-nav.nav-light #mobile-menu-btn {
+      border-color: var(--line-light);
+    }
+
+    @media (min-width: 960px) {
+      #mobile-menu-btn {
+        display: none;
+      }
+    }
+
+    /* Full-Screen Mobile Menu */
+    #mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 600;
+      background-color: var(--black);
+      color: var(--ivory);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: var(--s-3);
+      transform: translateY(-100%);
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    #mobile-menu.is-open {
+      pointer-events: auto;
+    }
+
+    .mobile-menu-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: var(--nav-height);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .mobile-menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-2);
+      margin: auto 0;
+    }
+
+    .mobile-menu-item {
+      overflow: hidden;
+    }
+
+    .mobile-menu-link {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(36px, 10vw, 64px);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      padding: var(--s-1) 0;
+      transform: translateY(110%);
+      will-change: transform;
+    }
+
+    .mobile-menu-link:hover {
+      color: var(--gold);
+    }
+
+    /* ==========================================================================
+       9. VIEW CONTAINERS
+       ========================================================================== */
+    .view-section {
+      display: none;
+    }
+
+    .view-section.is-active {
+      display: block;
+    }
+
+    /* ==========================================================================
+       10. SCENE 2: HERO (Slat Reveal)
+       ========================================================================== */
+    #scene-hero {
+      position: relative;
+      height: 100svh;
+      min-height: 600px;
+      background-color: var(--black);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .hero-slats {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      pointer-events: none;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-slats {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .hero-slat {
+      background-color: var(--black);
+      height: 100%;
+      transform-origin: top;
+      will-change: transform;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      padding-bottom: var(--s-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-3);
+    }
+
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--s-3);
+    }
+
+    .hero-lead {
+      max-width: 420px;
+      color: var(--ivory);
+    }
+
+    .hero-wordmark {
+      width: 100%;
+      text-align: left;
+      color: var(--ivory);
+      margin-left: -0.04em;
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       11. SCENE 3: NOURISH (Split Statement + SVG Aperture)
+       ========================================================================== */
+    #scene-nourish {
+      position: relative;
+      height: 100svh;
+      background-color: var(--black);
+      overflow: hidden;
+    }
+
+    .nourish-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nourish-split-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--s-4);
+      text-align: center;
+      z-index: 2;
+    }
+
+    .nourish-half-top,
+    .nourish-half-bottom {
+      will-change: transform, opacity;
+    }
+
+    .nourish-slam {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--s-4);
+      text-align: center;
+      z-index: 3;
+      opacity: 0;
+      transform: scale(1.18);
+      will-change: transform, opacity;
+      color: var(--gold);
+    }
+
+    .nourish-aperture-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      opacity: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      will-change: opacity;
+    }
+
+    .nourish-aperture-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #aperture-text-group {
+      transform-origin: 50% 50%;
+      will-change: transform;
+    }
+
+    /* ==========================================================================
+       12. SCENE 4: ROOTED IN NATURE (WebGL Liquid Dissolve + Fallback)
+       ========================================================================== */
+    #scene-nature {
+      position: relative;
+      height: 100svh;
+      background-color: var(--black);
+      overflow: hidden;
+    }
+
+    #nature-webgl {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: block;
+    }
+
+    .nature-fallback-stack {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .nature-fallback-slide {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 0 0 0);
+      will-change: clip-path;
+    }
+
+    .nature-overlay {
+      position: relative;
+      z-index: 3;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: calc(var(--nav-height) + var(--s-4));
+      padding-bottom: var(--s-5);
+      pointer-events: none;
+    }
+
+    .nature-indicators {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s-3);
+      border-top: 1px solid var(--line-dark);
+      padding-top: var(--s-2);
+    }
+
+    .nature-step {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(246, 241, 230, 0.45);
+      transition: color 0.3s ease;
+    }
+
+    .nature-step.is-active {
+      color: var(--gold);
+    }
+
+    .nature-headline {
+      color: var(--ivory);
+      max-width: 14ch;
+    }
+
+    .split-mask {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+    }
+
+    .split-unit {
+      display: inline-block;
+      will-change: transform;
+    }
+
+    /* ==========================================================================
+       13. SCENE 5: SPEED MARQUEE + INSPIRED BY ABUNDANCE
+       ========================================================================== */
+    #scene-marquee {
+      background-color: var(--black);
+      border-top: 1px solid var(--line-dark);
+      border-bottom: 1px solid var(--line-dark);
+      padding: var(--s-5) 0;
+      overflow: hidden;
+    }
+
+    .marquee-track {
+      display: flex;
+      white-space: nowrap;
+      gap: var(--s-5);
+      will-change: transform;
+    }
+
+    .marquee-item {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(48px, 8vw, 120px);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--ivory);
+      text-transform: uppercase;
+    }
+
+    .marquee-item span {
+      color: var(--gold);
+      margin-left: var(--s-5);
+    }
+
+    #scene-abundance {
+      position: relative;
+      background-color: var(--black);
+      padding-top: var(--s-6);
+      padding-bottom: var(--s-6);
+      overflow: hidden;
+    }
+
+    @media (min-width: 1024px) {
+      #scene-abundance {
+        height: 100svh;
+        padding-top: 0;
+        padding-bottom: 0;
+        display: flex;
+        align-items: center;
+      }
+    }
+
+    .abundance-bg-text {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      white-space: nowrap;
+      color: rgba(246, 241, 230, 0.08);
+      pointer-events: none;
+      z-index: 1;
+      will-change: transform;
+    }
+
+    .abundance-header-mobile {
+      margin-bottom: var(--s-4);
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (min-width: 1024px) {
+      .abundance-header-mobile {
+        display: none;
+      }
+    }
+
+    .abundance-gallery {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      gap: var(--s-4);
+      padding: 0 var(--s-3);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .abundance-gallery::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (min-width: 1024px) {
+      .abundance-gallery {
+        overflow: visible;
+        padding: 0 var(--s-6);
+        align-items: center;
+        will-change: transform;
+      }
+    }
+
+    .abundance-card {
+      flex: 0 0 82vw;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-2);
+    }
+
+    @media (min-width: 1024px) {
+      .abundance-card {
+        flex: 0 0 36vw;
+        max-width: 540px;
+      }
+      .abundance-card:nth-child(even) {
+        transform: translateY(var(--s-5));
+      }
+    }
+
+    .abundance-card-img {
+      aspect-ratio: 4 / 5;
+      width: 100%;
+    }
+
+    /* ==========================================================================
+       14. SCENE 6: STORY TO SHELF + STACKED CATEGORY PANELS
+       ========================================================================== */
+    #scene-shelf {
+      background-color: var(--black);
+      padding-top: var(--s-6);
+      padding-bottom: var(--s-7);
+    }
+
+    @media (min-width: 1024px) {
+      #scene-shelf {
+        padding-top: var(--s-7);
+      }
+    }
+
+    .shelf-intro {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--s-4);
+      align-items: end;
+      margin-bottom: var(--s-6);
+    }
+
+    @media (min-width: 1024px) {
+      .shelf-intro {
+        grid-template-columns: 1.4fr 0.6fr;
+      }
+    }
+
+    .shelf-carry-img {
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 4 / 5;
+      will-change: transform;
+    }
+
+    .stacked-panels {
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-4);
+    }
+
+    .cat-panel {
+      position: sticky;
+      top: calc(var(--nav-height) + var(--s-2));
+      min-height: 76svh;
+      display: grid;
+      grid-template-columns: 1fr;
+      border: 1px solid var(--line-dark);
+      overflow: hidden;
+      cursor: pointer;
+      transform-origin: center top;
+      will-change: transform, opacity;
+    }
+
+    @media (min-width: 1024px) {
+      .cat-panel {
+        grid-template-columns: 1fr 1.15fr;
+        min-height: 80svh;
+      }
+    }
+
+    .cat-panel-diwali { background-color: var(--maroon); color: var(--ivory); }
+    .cat-panel-rte    { background-color: var(--ivory);  color: var(--black); border-color: var(--line-light); }
+    .cat-panel-rtc    { background-color: var(--forest); color: var(--ivory); }
+    .cat-panel-flours { background-color: var(--black);  color: var(--ivory); }
+
+    .cat-panel-info {
+      padding: var(--s-4);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--s-4);
+    }
+
+    @media (min-width: 1024px) {
+      .cat-panel-info {
+        padding: var(--s-6) var(--s-5);
+      }
+    }
+
+    .cat-panel-media {
+      min-height: 320px;
+      height: 100%;
+    }
+
+    .cat-panel-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid currentColor;
+      padding-top: var(--s-2);
+      opacity: 0.85;
+    }
+
+    /* ==========================================================================
+       15. SHOP CATEGORY VIEWS (4 DISTINCT PERSONALITIES)
+       ========================================================================== */
+    .shop-view {
+      padding-top: calc(var(--nav-height) + var(--s-6));
+      padding-bottom: var(--s-7);
+      min-height: 100svh;
+    }
+
+    .shop-header {
+      margin-bottom: var(--s-6);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--s-3);
+      border-bottom: 1px solid var(--line-dark);
+      padding-bottom: var(--s-5);
+    }
+
+    @media (min-width: 1024px) {
+      .shop-header {
+        grid-template-columns: 1.5fr 0.8fr;
+        align-items: end;
+      }
+    }
+
+    .theme-ivory {
+      background-color: var(--ivory);
+      color: var(--black);
+    }
+
+    .theme-ivory .shop-header {
+      border-bottom-color: var(--line-light);
+    }
+
+    .theme-maroon {
+      background-color: var(--maroon);
+      color: var(--ivory);
+    }
+
+    .theme-forest {
+      background-color: var(--forest);
+      color: var(--ivory);
+    }
+
+    .theme-black {
+      background-color: var(--black);
+      color: var(--ivory);
+    }
+
+    /* Product Card Core & Hover Choreography */
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-2);
+      position: relative;
+    }
+
+    .product-img-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0;
+    }
+
+    .product-card .photo-frame img {
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @media (hover: hover) {
+      .product-card:hover .photo-frame img {
+        transform: scale(1.04);
+      }
+    }
+
+    .product-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--s-2);
+    }
+
+    .product-name-roll {
+      position: relative;
+      display: inline-block;
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .product-name-inner {
+      display: block;
+      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .product-name-clone {
+      position: absolute;
+      left: 0;
+      top: 100%;
+      color: var(--gold);
+    }
+
+    .theme-ivory .product-name-clone {
+      color: var(--maroon);
+    }
+
+    @media (hover: hover) {
+      .product-card:hover .product-name-inner {
+        transform: translateY(-100%);
+      }
+    }
+
+    .product-desc {
+      opacity: 0.85;
+      max-width: 44ch;
+    }
+
+    .product-atc-wrap {
+      margin-top: var(--s-1);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .product-atc-wrap {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      .product-card:hover .product-atc-wrap,
+      .product-card:focus-within .product-atc-wrap {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 1. DIWALI: Wide Editorial Gallery */
+    .grid-diwali {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--s-5);
+    }
+
+    @media (min-width: 768px) {
+      .grid-diwali {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--s-6) var(--s-5);
+      }
+      .grid-diwali .product-card:nth-child(even) {
+        margin-top: var(--s-6);
+      }
+    }
+
+    /* 2. READY TO EAT: Large Asymmetric Overlapping Rhythm */
+    .grid-rte {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--s-6);
+    }
+
+    @media (min-width: 1024px) {
+      .grid-rte {
+        grid-template-columns: repeat(12, 1fr);
+        gap: var(--s-4);
+        align-items: start;
+      }
+      .grid-rte .product-card:nth-child(1) { grid-column: 1 / 6; }
+      .grid-rte .product-card:nth-child(2) { grid-column: 6 / 12; margin-top: var(--s-6); }
+      .grid-rte .product-card:nth-child(3) { grid-column: 2 / 8; margin-top: var(--s-4); }
+    }
+
+    /* 3. READY TO COOK: Dry-Mix to Cooked-Dish Wipe */
+    .grid-rtc {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--s-5);
+    }
+
+    @media (min-width: 1024px) {
+      .grid-rtc {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--s-4);
+      }
+    }
+
+    .wipe-stage {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background-color: #0b2219;
+      cursor: ew-resize;
+    }
+
+    .wipe-img-base,
+    .wipe-img-cooked {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .wipe-img-cooked {
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: clip-path;
+    }
+
+    .wipe-stage.is-cooked .wipe-img-cooked {
+      clip-path: inset(0 0% 0 0);
+    }
+
+    .wipe-toggle-btn {
+      position: absolute;
+      top: var(--s-2);
+      right: var(--s-2);
+      z-index: 4;
+      min-height: 44px;
+      padding: 0 var(--s-2);
+      background-color: rgba(12, 11, 9, 0.85);
+      color: var(--ivory);
+      border: 1px solid var(--line-gold);
+      border-radius: var(--radius-ctrl);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* 4. FLOURS: 6 Tall Macro Accordion Panels */
+    .flours-accordion {
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-2);
+    }
+
+    @media (min-width: 1024px) {
+      .flours-accordion {
+        flex-direction: row;
+        height: 76svh;
+        min-height: 580px;
+        gap: var(--s-1);
+      }
+    }
+
+    .flour-panel {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line-dark);
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      cursor: pointer;
+      transition: flex-grow 0.65s cubic-bezier(0.16, 1, 0.3, 1), min-height 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @media (min-width: 1024px) {
+      .flour-panel {
+        flex: 1 1 0%;
+        min-height: 100%;
+      }
+      .flour-panel.is-open {
+        flex: 3.4 1 0%;
+      }
+    }
+
+    @media (max-width: 1023px) {
+      .flour-panel.is-open {
+        min-height: 460px;
+      }
+    }
+
+    .flour-panel-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .flour-panel-content {
+      position: relative;
+      z-index: 3;
+      padding: var(--s-3);
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-2);
+      background: linear-gradient(to top, rgba(12, 11, 9, 0.92) 0%, rgba(12, 11, 9, 0.45) 70%, transparent 100%);
+    }
+
+    .flour-panel-details {
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 0.35s ease, max-height 0.45s ease;
+    }
+
+    .flour-panel.is-open .flour-panel-details {
+      opacity: 1;
+      max-height: 260px;
+    }
+
+    /* ==========================================================================
+       16. FOOTER (Scene 7)
+       ========================================================================== */
+    #site-footer {
+      background-color: var(--black);
+      color: var(--ivory);
+      border-top: 1px solid var(--line-dark);
+      padding-top: var(--s-6);
+      padding-bottom: var(--s-5);
+    }
+
+    @media (min-width: 1024px) {
+      #site-footer {
+        padding-top: var(--s-7);
+      }
+    }
+
+    .footer-statement {
+      margin-bottom: var(--s-6);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--s-4);
+      border-top: 1px solid var(--line-dark);
+      padding-top: var(--s-4);
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-1);
+    }
+
+    .footer-links a,
+    .footer-links button {
+      text-align: left;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      font-weight: 700;
+      font-size: 15px;
+      transition: color var(--btn-speed) ease;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--gold);
+    }
+
+    /* ==========================================================================
+       17. PRODUCT DETAIL OVERLAY (GSAP Flip Photograph Carry)
+       ========================================================================== */
+    #product-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 750;
+      background-color: var(--black);
+      color: var(--ivory);
+      overflow-y: auto;
+      display: none;
+      opacity: 0;
+    }
+
+    #product-modal.is-open {
+      display: block;
+    }
+
+    .modal-inner {
+      min-height: 100svh;
+      padding-top: var(--s-4);
+      padding-bottom: var(--s-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-4);
+    }
+
+    .modal-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line-dark);
+      padding-bottom: var(--s-2);
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--s-5);
+      align-items: center;
+      margin: auto 0;
+    }
+
+    @media (min-width: 1024px) {
+      .modal-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--s-6);
+      }
+    }
+
+    #modal-img-slot {
+      width: 100%;
+      max-width: 560px;
+      aspect-ratio: 4 / 5;
+      margin: 0 auto;
+    }
+
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-ctrl);
+      height: 52px;
+    }
+
+    .qty-btn {
+      width: 48px;
+      height: 100%;
+      font-size: 20px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-btn:hover {
+      color: var(--gold);
+    }
+
+    .qty-val {
+      min-width: 44px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       18. CART DRAWER (Only element with soft shadow) & DEMO CHECKOUT
+       ========================================================================== */
+    #cart-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 800;
+      background-color: rgba(12, 11, 9, 0.72);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    #cart-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 480px;
+      z-index: 810;
+      background-color: var(--black);
+      color: var(--ivory);
+      border-left: 1px solid var(--line-dark);
+      /* Soft shadow ONLY under the cart drawer */
+      box-shadow: -24px 0 64px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+
+    #cart-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .cart-head {
+      padding: var(--s-3);
+      border-bottom: 1px solid var(--line-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: var(--s-3);
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-3);
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: var(--s-2);
+      padding-bottom: var(--s-3);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .cart-item-img {
+      width: 76px;
+      aspect-ratio: 4 / 5;
+    }
+
+    .cart-foot {
+      padding: var(--s-3);
+      border-top: 1px solid var(--line-dark);
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-2);
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-1);
+    }
+
+    .form-input {
+      min-height: 48px;
+      padding: 0 var(--s-2);
+      background-color: transparent;
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-ctrl);
+      color: var(--ivory);
+      font-family: var(--font-body);
+      font-size: 16px;
+    }
+
+    .form-input:focus {
+      border-color: var(--gold);
+      outline: none;
+    }
+
+    .demo-banner {
+      border: 1px solid var(--line-gold);
+      padding: var(--s-2);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .root-confirm {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--s-3);
+      padding: var(--s-4) 0;
+    }
+
+    #root-svg-path {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+    }
+
+    /* ==========================================================================
+       19. CREDITS & LICENCES MODAL
+       ========================================================================== */
+    #credits-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 850;
+      background-color: rgba(12, 11, 9, 0.96);
+      color: var(--ivory);
+      display: none;
+      overflow-y: auto;
+      padding: var(--s-4) var(--s-3);
+    }
+
+    #credits-modal.is-open {
+      display: block;
+    }
+
+    .credits-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--s-2);
+      margin-top: var(--s-4);
+    }
+
+    @media (min-width: 768px) {
+      .credits-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .credit-row {
+      border: 1px solid var(--line-dark);
+      padding: var(--s-2);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 14px;
+    }
+
+    /* Fly-to-bag clone */
+    .fly-clone {
+      position: fixed;
+      z-index: 950;
+      pointer-events: none;
+      object-fit: cover;
+      will-change: transform, opacity;
+    }
+  </style>
+</head>
+<body>
+  <!-- ========================================================================
+       OPENING PRELOADER
+       ======================================================================== -->
+  <div id="preloader" role="dialog" aria-label="VASUQ Opening">
+    <div class="preloader-half" id="preloader-top"></div>
+    <div class="preloader-half" id="preloader-bottom"></div>
+    <div class="preloader-center">
+      <div class="preloader-word" aria-label="VASUQ">
+        <span class="preloader-letter">V</span>
+        <span class="preloader-letter">A</span>
+        <span class="preloader-letter">S</span>
+        <span class="preloader-letter">U</span>
+        <span class="preloader-letter">Q</span>
+      </div>
+    </div>
+    <button id="preloader-skip" type="button">Skip</button>
+  </div>
+
+  <!-- ========================================================================
+       MAROON PAGE CURTAIN TRANSITION
+       ======================================================================== -->
+  <div id="page-curtain" aria-hidden="true">
+    <div id="page-curtain-title" class="t-section">VASUQ</div>
+  </div>
+
+  <!-- ========================================================================
+       FIXED NAVIGATION
+       ======================================================================== -->
+  <header id="site-nav">
+    <div class="container nav-inner">
+      <a href="#/" class="nav-logo" data-route="#/" aria-label="VASUQ Home">VASUQ</a>
+
+      <nav class="nav-links" aria-label="Product Categories">
+        <a href="#/diwali" class="nav-link" data-route="#/diwali">Diwali</a>
+        <a href="#/ready-to-eat" class="nav-link" data-route="#/ready-to-eat">Ready to Eat</a>
+        <a href="#/ready-to-cook" class="nav-link" data-route="#/ready-to-cook">Ready to Cook</a>
+        <a href="#/flours" class="nav-link" data-route="#/flours">Flours</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="cart-trigger" type="button" aria-label="Open Shopping Cart">
+          <span>Cart</span>
+          <span class="cart-count-mask">
+            <span id="cart-count-num" class="cart-count-num text-gold">0</span>
+          </span>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Screen Mobile Menu -->
+  <div id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu-head">
+      <span class="nav-logo">VASUQ</span>
+      <button id="mobile-menu-close" class="btn btn-secondary" type="button">Close</button>
+    </div>
+    <nav class="mobile-menu-list" aria-label="Mobile Navigation">
+      <div class="mobile-menu-item"><a href="#/" class="mobile-menu-link" data-route="#/">Story</a></div>
+      <div class="mobile-menu-item"><a href="#/diwali" class="mobile-menu-link" data-route="#/diwali">Diwali</a></div>
+      <div class="mobile-menu-item"><a href="#/ready-to-eat" class="mobile-menu-link" data-route="#/ready-to-eat">Ready to Eat</a></div>
+      <div class="mobile-menu-item"><a href="#/ready-to-cook" class="mobile-menu-link" data-route="#/ready-to-cook">Ready to Cook</a></div>
+      <div class="mobile-menu-item"><a href="#/flours" class="mobile-menu-link" data-route="#/flours">Flours</a></div>
+    </nav>
+    <div class="t-eyebrow text-gold">A Story of Nature’s True Wealth</div>
+  </div>
+
+  <!-- ========================================================================
+       MAIN CONTENT AREA (ROUTED VIEWS)
+       ======================================================================== -->
+  <main id="app-main">
+    <!-- ======================================================================
+         HOME VIEW: THE 7-SCENE STORY
+         ====================================================================== -->
+    <div id="view-home" class="view-section is-active">
+      <!-- SCENE 2: HERO (Slat Reveal) -->
+      <section id="scene-hero" aria-label="VASUQ Hero">
+        <div class="hero-media photo-frame">
+          <img id="hero-img" src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=1400&q=80" alt="Rich Indian spices and culinary grains under warm light" />
+        </div>
+        <div class="hero-slats" id="hero-slats" aria-hidden="true">
+          <div class="hero-slat"></div>
+          <div class="hero-slat"></div>
+          <div class="hero-slat"></div>
+          <div class="hero-slat"></div>
+          <div class="hero-slat"></div>
+        </div>
+        <div class="container hero-content">
+          <div class="hero-top-row">
+            <p class="hero-lead t-body">
+              Indian grains, festive delicacies, and honest kitchen staples—crafted from the earth’s quiet abundance.
+            </p>
+            <button id="hero-shop-btn" class="btn btn-primary magnetic-btn" type="button">Shop VASUQ</button>
+          </div>
+          <h1 class="t-display hero-wordmark">VASUQ</h1>
+        </div>
+      </section>
+
+      <!-- SCENE 3: NOURISH (Signature Split + SVG Aperture) -->
+      <section id="scene-nourish" aria-label="Nourish Philosophy">
+        <div class="nourish-stage">
+          <div class="nourish-split-wrap">
+            <div class="nourish-half-top t-section">WEALTH IS NOT</div>
+            <div class="nourish-half-bottom t-section">WHAT WE ACCUMULATE.</div>
+          </div>
+
+          <div class="nourish-slam t-section">
+            IT IS WHAT<br />WE NOURISH.
+          </div>
+
+          <div class="nourish-aperture-wrap" id="nourish-aperture-wrap">
+            <svg class="nourish-aperture-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <mask id="nourish-text-mask">
+                  <rect width="1440" height="900" fill="black" />
+                  <g id="aperture-text-group">
+                    <text x="720" y="510" text-anchor="middle" fill="white" font-family="Zodiak, Playfair Display, serif" font-weight="900" font-size="220" letter-spacing="-6">NOURISH</text>
+                  </g>
+                </mask>
+              </defs>
+              <image
+                href="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=1400&q=80"
+                width="1440"
+                height="900"
+                preserveAspectRatio="xMidYMid slice"
+                mask="url(#nourish-text-mask)"
+              />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 4: ROOTED IN NATURE (WebGL Liquid Dissolve + Fallback) -->
+      <section id="scene-nature" aria-label="Rooted in Nature">
+        <canvas id="nature-webgl" aria-hidden="true"></canvas>
+        <div class="nature-fallback-stack" id="nature-fallback-stack" aria-hidden="true">
+          <div class="nature-fallback-slide photo-frame"><img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1400&q=80" alt="Fertile dark soil" loading="lazy" /></div>
+          <div class="nature-fallback-slide photo-frame"><img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1400&q=80" alt="Clean flowing water" loading="lazy" /></div>
+          <div class="nature-fallback-slide photo-frame"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=80" alt="Warm golden sunlight over fields" loading="lazy" /></div>
+          <div class="nature-fallback-slide photo-frame"><img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1400&q=80" alt="Deep green botanical leaf" loading="lazy" /></div>
+        </div>
+
+        <div class="container nature-overlay">
+          <div class="nature-indicators" id="nature-indicators">
+            <span class="nature-step is-active">01 Earth</span>
+            <span class="nature-step">02 Water</span>
+            <span class="nature-step">03 Sunlight</span>
+            <span class="nature-step">04 Leaf</span>
+          </div>
+          <h2 class="t-section nature-headline" id="nature-headline">ROOTED IN NATURE.</h2>
+        </div>
+      </section>
+
+      <!-- SCENE 5A: SPEED MARQUEE -->
+      <section id="scene-marquee" aria-hidden="true">
+        <div class="marquee-track" id="marquee-track">
+          <div class="marquee-item">EARTH <span>•</span></div>
+          <div class="marquee-item">GRAIN <span>•</span></div>
+          <div class="marquee-item">HARVEST <span>•</span></div>
+          <div class="marquee-item">TABLE <span>•</span></div>
+          <div class="marquee-item">EARTH <span>•</span></div>
+          <div class="marquee-item">GRAIN <span>•</span></div>
+          <div class="marquee-item">HARVEST <span>•</span></div>
+          <div class="marquee-item">TABLE <span>•</span></div>
+        </div>
+      </section>
+
+      <!-- SCENE 5B: INSPIRED BY ABUNDANCE (Horizontal Gallery) -->
+      <section id="scene-abundance" aria-label="Inspired by Abundance">
+        <div class="abundance-bg-text t-display" id="abundance-bg-text">INSPIRED BY ABUNDANCE.</div>
+
+        <div class="container abundance-header-mobile">
+          <div class="t-eyebrow text-gold">Editorial Gallery</div>
+          <h2 class="t-section">INSPIRED BY ABUNDANCE.</h2>
+        </div>
+
+        <div class="abundance-gallery" id="abundance-gallery">
+          <article class="abundance-card">
+            <div class="photo-frame abundance-card-img">
+              <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=900&q=80" alt="Golden grain harvest" loading="lazy" />
+            </div>
+            <div class="t-eyebrow text-gold">01 / Harvest</div>
+            <p class="t-body">Ancient Indian millets and whole grains gathered at peak season.</p>
+          </article>
+
+          <article class="abundance-card">
+            <div class="photo-frame abundance-card-img">
+              <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80" alt="Stone-milled flour craft" loading="lazy" />
+            </div>
+            <div class="t-eyebrow text-gold">02 / Mill</div>
+            <p class="t-body">Ground with patience to preserve natural aroma and texture.</p>
+          </article>
+
+          <article class="abundance-card">
+            <div class="photo-frame abundance-card-img">
+              <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=900&q=80" alt="Traditional Indian kitchen preparation" loading="lazy" />
+            </div>
+            <div class="t-eyebrow text-gold">03 / Hearth</div>
+            <p class="t-body">Recipes handed down through festive kitchens and daily meals.</p>
+          </article>
+
+          <article class="abundance-card">
+            <div class="photo-frame abundance-card-img">
+              <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80" alt="Shared Indian table" loading="lazy" />
+            </div>
+            <div class="t-eyebrow text-gold">04 / Table</div>
+            <p class="t-body">Made to be opened, shared, and remembered together.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SCENE 6: STORY TO SHELF & STACKED CATEGORY PANELS -->
+      <section id="scene-shelf" aria-label="Shop Categories">
+        <div class="container">
+          <div class="shelf-intro">
+            <div>
+              <div class="t-eyebrow text-gold" style="margin-bottom: var(--s-2);">The VASUQ Pantry — 16 Products</div>
+              <h2 class="t-section">WHAT WOULD YOU<br />LIKE TO ORDER?</h2>
+            </div>
+            <div class="photo-frame shelf-carry-img" id="shelf-carry-img">
+              <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=900&q=80" alt="VASUQ pantry culinary showcase" loading="lazy" />
+              <span class="rep-label">Representative image</span>
+            </div>
+          </div>
+
+          <div class="stacked-panels" id="stacked-panels">
+            <!-- Panel 1: Diwali -->
+            <article class="cat-panel cat-panel-diwali" data-route="#/diwali" tabindex="0" role="link" aria-label="Explore Diwali Products">
+              <div class="cat-panel-info">
+                <div>
+                  <div class="t-eyebrow text-gold">01 / Festive Collection</div>
+                  <h3 class="t-section" style="margin-top: var(--s-2);">DIWALI<br />PRODUCTS</h3>
+                  <p class="t-body" style="margin-top: var(--s-3); max-width: 38ch;">
+                    Lamp-lit festive delicacies prepared for sharing: Traditional Chakli, Poha Chiwda, Besan Ladoo, and Sweet Shankarpali.
+                  </p>
+                </div>
+                <div class="cat-panel-meta">
+                  <span class="t-ui">4 Products</span>
+                  <span class="btn btn-primary">Explore Diwali</span>
+                </div>
+              </div>
+              <div class="photo-frame cat-panel-media">
+                <img src="https://images.unsplash.com/photo-1605197161470-5d2a9af0ac7e?auto=format&fit=crop&w=1200&q=80" alt="Diwali festive sweets and lamps" loading="lazy" />
+              </div>
+            </article>
+
+            <!-- Panel 2: Ready to Eat -->
+            <article class="cat-panel cat-panel-rte" data-route="#/ready-to-eat" tabindex="0" role="link" aria-label="Explore Ready to Eat">
+              <div class="cat-panel-info">
+                <div>
+                  <div class="t-eyebrow">02 / Everyday Crisp</div>
+                  <h3 class="t-section" style="margin-top: var(--s-2);">READY<br />TO EAT</h3>
+                  <p class="t-body" style="margin-top: var(--s-3); max-width: 38ch;">
+                    Crisp, toasted, and ready straight from the pantry: Bajrang Flakes, Bajrang Vanilla Cookies, and Roasted Millet Mix.
+                  </p>
+                </div>
+                <div class="cat-panel-meta">
+                  <span class="t-ui">3 Products</span>
+                  <span class="btn btn-primary">Explore Ready to Eat</span>
+                </div>
+              </div>
+              <div class="photo-frame cat-panel-media">
+                <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=1200&q=80" alt="Ready to eat baked cookies and snacks" loading="lazy" />
+              </div>
+            </article>
+
+            <!-- Panel 3: Ready to Cook -->
+            <article class="cat-panel cat-panel-rtc" data-route="#/ready-to-cook" tabindex="0" role="link" aria-label="Explore Ready to Cook">
+              <div class="cat-panel-info">
+                <div>
+                  <div class="t-eyebrow text-gold">03 / From Dry Mix to Dish</div>
+                  <h3 class="t-section" style="margin-top: var(--s-2);">READY<br />TO COOK</h3>
+                  <p class="t-body" style="margin-top: var(--s-3); max-width: 38ch;">
+                    Prepared dry blends that transform in minutes: Jowar Rava, Idli Mix, and Millet Dosa Mix.
+                  </p>
+                </div>
+                <div class="cat-panel-meta">
+                  <span class="t-ui">3 Products</span>
+                  <span class="btn btn-primary">Explore Ready to Cook</span>
+                </div>
+              </div>
+              <div class="photo-frame cat-panel-media">
+                <img src="https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=1200&q=80" alt="Warm South Indian dosa and idli" loading="lazy" />
+              </div>
+            </article>
+
+            <!-- Panel 4: Flours -->
+            <article class="cat-panel cat-panel-flours" data-route="#/flours" tabindex="0" role="link" aria-label="Explore Flours">
+              <div class="cat-panel-info">
+                <div>
+                  <div class="t-eyebrow text-gold">04 / Six Milled Staples</div>
+                  <h3 class="t-section" style="margin-top: var(--s-2);">FLOURS</h3>
+                  <p class="t-body" style="margin-top: var(--s-3); max-width: 38ch;">
+                    Jowar, Bajra, Ragi, Whole Wheat Atta, Multigrain, and Rice Flour—milled for daily flatbreads and batters.
+                  </p>
+                </div>
+                <div class="cat-panel-meta">
+                  <span class="t-ui">6 Products</span>
+                  <span class="btn btn-primary">Explore Flours</span>
+                </div>
+              </div>
+              <div class="photo-frame cat-panel-media">
+                <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=1200&q=80" alt="Macro texture of milled grains and flour" loading="lazy" />
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         CATEGORY VIEWS (RENDERED DYNAMICALLY FROM PRODUCTS DATA)
+         ====================================================================== -->
+    <section id="view-diwali" class="view-section shop-view theme-maroon" aria-label="Diwali Products"></section>
+    <section id="view-ready-to-eat" class="view-section shop-view theme-ivory" aria-label="Ready to Eat"></section>
+    <section id="view-ready-to-cook" class="view-section shop-view theme-forest" aria-label="Ready to Cook"></section>
+    <section id="view-flours" class="view-section shop-view theme-black" aria-label="Flours"></section>
+  </main>
+
+  <!-- ========================================================================
+       SCENE 7: FOOTER
+       ======================================================================== -->
+  <footer id="site-footer">
+    <div class="container">
+      <div class="footer-statement t-section">
+        A STORY OF NATURE’S<br />TRUE WEALTH.
+      </div>
+      <div class="footer-grid">
+        <div>
+          <div class="t-eyebrow text-gold" style="margin-bottom: var(--s-2);">VASUQ</div>
+          <p class="t-body" style="opacity: 0.78; max-width: 32ch;">
+            Premium Indian grains, festive snacks, and pantry staples. All product photographs are representative images.
+          </p>
+        </div>
+        <div class="footer-links">
+          <div class="t-eyebrow text-gold" style="margin-bottom: var(--s-1);">Shop</div>
+          <a href="#/diwali" data-route="#/diwali">Diwali Products (4)</a>
+          <a href="#/ready-to-eat" data-route="#/ready-to-eat">Ready to Eat (3)</a>
+          <a href="#/ready-to-cook" data-route="#/ready-to-cook">Ready to Cook (3)</a>
+          <a href="#/flours" data-route="#/flours">Flours (6)</a>
+        </div>
+        <div class="footer-links">
+          <div class="t-eyebrow text-gold" style="margin-bottom: var(--s-1);">Transparency</div>
+          <a href="#/" data-route="#/">Brand Story</a>
+          <button id="open-credits-btn" type="button">Credits &amp; Licences (CREDITS.md)</button>
+          <span style="opacity: 0.55; font-size: 14px; margin-top: var(--s-2);">© VASUQ. Demo Storefront.</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       PRODUCT DETAIL OVERLAY (GSAP Flip Photograph Carry)
+       ======================================================================== -->
+  <div id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
+    <div class="container modal-inner">
+      <div class="modal-topbar">
+        <span id="modal-category-label" class="t-eyebrow text-gold">Category</span>
+        <button id="modal-close-btn" class="btn btn-secondary" type="button">Close</button>
+      </div>
+      <div class="modal-grid">
+        <div id="modal-img-slot" class="photo-frame photo-ratio-4-5">
+          <img id="modal-product-img" src="" alt="" />
+          <span class="rep-label">Representative image</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: var(--s-3);">
+          <h2 id="modal-product-title" class="t-section">Product Name</h2>
+          <div id="modal-product-price" class="t-product text-gold">$0</div>
+          <p id="modal-product-desc" class="t-body"></p>
+          <div id="modal-diwali-note" class="t-eyebrow text-gold" style="display: none;">
+            Diwali prices are stand-ins to be confirmed.
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-2);">
+            <div class="qty-control" aria-label="Quantity selector">
+              <button id="modal-qty-minus" class="qty-btn" type="button" aria-label="Decrease quantity">−</button>
+              <span id="modal-qty-val" class="qty-val">1</span>
+              <button id="modal-qty-plus" class="qty-btn" type="button" aria-label="Increase quantity">+</button>
+            </div>
+            <button id="modal-atc-btn" class="btn btn-primary magnetic-btn" type="button">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       CART DRAWER & DEMO CHECKOUT
+       ======================================================================== -->
+  <div id="cart-backdrop"></div>
+  <aside id="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping Cart">
+    <div class="cart-head">
+      <h2 class="t-product">Your Bag</h2>
+      <button id="cart-close-btn" class="btn btn-secondary" type="button">Close</button>
+    </div>
+    <div class="cart-body" id="cart-body"></div>
+    <div class="cart-foot" id="cart-foot"></div>
+  </aside>
+
+  <!-- ========================================================================
+       CREDITS & LICENCES MODAL (CREDITS.md)
+       ======================================================================== -->
+  <div id="credits-modal" role="dialog" aria-modal="true" aria-label="Photography Credits and Licences">
+    <div class="container">
+      <div class="modal-topbar">
+        <span class="t-eyebrow text-gold">CREDITS.md — Unsplash Commercial-Use Licences</span>
+        <button id="credits-close-btn" class="btn btn-secondary" type="button">Close</button>
+      </div>
+      <p class="t-body" style="margin-top: var(--s-3); max-width: 68ch; opacity: 0.85;">
+        Every photograph on this site is sourced from Unsplash under the Unsplash License (free for commercial and non-commercial use without permission). All product imagery is labelled “Representative image” and consistently graded.
+      </p>
+      <div class="credits-list" id="credits-list"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ========================================================================
+       1. SINGLE EDITABLE CATALOGUE DATA (ALL 16 PRODUCTS + SCENE CREDITS)
+       ======================================================================== */
+    const PRODUCTS = [
+      // --- DIWALI PRODUCTS (4) ---
+      {
+        id: 'traditional-chakli',
+        category: 'diwali',
+        categoryName: 'Diwali Products',
+        name: 'Traditional Chakli',
+        price: 7,
+        description: 'Crisp spiral savory snack traditionally prepared for festive gatherings.',
+        image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80',
+        credit: 'Unsplash — Indian Festive Savory Snack'
+      },
+      {
+        id: 'poha-chiwda',
+        category: 'diwali',
+        categoryName: 'Diwali Products',
+        name: 'Poha Chiwda',
+        price: 7,
+        description: 'Light roasted flattened-rice mixture seasoned for everyday and festive snacking.',
+        image: 'https://images.unsplash.com/photo-1613292443284-8d10ef9383fe?auto=format&fit=crop&w=800&q=80',
+        credit: 'Unsplash — Spiced Flattened Rice Mix'
+      },
+      {
+        id: 'besan-ladoo',
+        category: 'diwali',
+        categoryName: 'Diwali Products',
+        name: 'Besan Ladoo',
+        price: 7,
+        description: 'Classic slow-roasted gram flour confection shaped by hand for Diwali.',
+        image: 'https://images.unsplash.com/photo-1605197161470-5d2a9af0ac7e?auto=format&fit=crop&w=800&q=80',
+        credit: 'Unsplash — Traditional Indian Ladoo'
+      },
+      {
+        id: 'sweet-shankarpali',
+        category: 'diwali',
+        categoryName: 'Diwali Products',
+        name: 'Sweet Shankarpali',
+        price: 7,
+        description: 'Golden diamond-cut sweet biscuits crafted in the traditional Maharashtrian style.',
+        image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=80',
+        credit: 'Unsplash — Golden Sweet Festive Bites'
+      },
+
+      // --- READY TO EAT (3) ---
+      {
+        id: 'bajrang-flakes',
+        category: 'ready-to-eat',
+        categoryName: 'Ready to Eat',
+        name: 'Bajrang Flakes',
+        price: 6,
+        description: 'Ready-to-eat toasted grain flakes prepared for quick everyday snacking.',
+        image: 'https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=800&q=80',
+        credit: 'Unsplash — Toasted Grain Flakes'
+      },
+      {
+        id: 'bajrang-vanilla-cookies',
+        category: 'ready-to-eat',
+        categoryName: 'Ready to Eat',
+        name: 'Bajrang Vanilla Cookies',
+        price: 6,
+        description: 'Crisp baked cookies finished with a warm vanilla aroma.',
+        image: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=800&q=80',
+        credit: 'Unsplash — Baked Vanilla Cookies'
+      },
+      {
+        id: 'roasted-millet-mix',
+        category: 'ready-to-eat',
+        categoryName: 'Ready to Eat',
+        name: 'Roasted Millet Mix',
+        price: 7,
+        description: 'Dry-roasted millet snack blend ready straight from the pack.',
+        image: 'https://images.unsplash.com/photo-1599490659213-e2b9527bd087?auto=format&fit=crop&w=800&q=80',
+        credit: 'Unsplash — Dry-Roasted Grain Snack'
+      },
+
+      // --- READY TO COOK (3) — Each has Dry Mix + Cooked Dish ---
+      {
+        id: 'jowar-rava',
+        category: 'ready-to-cook',
+        categoryName: 'Ready to Cook',
+        name: 'Jowar Rava',
+        price: 6,
+        description: 'Coarsely milled sorghum semolina suited for savory porridge and upma.',
+        image: 'https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?auto=format&fit=crop&w=800&q=80',
+        cookedImage: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80',
+        credit: 'Unsplash — Coarse Semolina & Cooked Savory Dish'
+      },
+      {
+        id: 'idli-mix',
+        category: 'ready-to-cook',
+        categoryName: 'Ready to Cook',
+        name: 'Idli Mix',
+        price: 6,
+        description: 'Prepared dry batter blend for steaming soft South Indian idlis at home.',
+        image: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80',
+        cookedImage: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=80',
+        credit: 'Unsplash — Dry Grain Blend & Steamed Idli'
+      },
+      {
+        id: 'millet-dosa-mix',
+        category: 'ready-to-cook',
+        categoryName: 'Ready to Cook',
+        name: 'Millet Dosa Mix',
+        price: 7,
+        description: 'Stone-milled millet batter mix for crisp golden dosas.',
+        image: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80',
+        cookedImage: 'https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=800&q=80',
+        credit: 'Unsplash — Millet Blend & Crisp Golden Dosa'
+      },
+
+      // --- FLOURS (6) ---
+      {
+        id: 'jowar-flour',
+        category: 'flours',
+        categoryName: 'Flours',
+        name: 'Jowar Flour',
+        price: 5,
+        description: 'Finely milled sorghum flour for traditional bhakri and flatbreads.',
+        image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80',
+        credit: 'Unsplash — Milled Sorghum Flour Texture'
+      },
+      {
+        id: 'bajra-flour',
+        category: 'flours',
+        categoryName: 'Flours',
+        name: 'Bajra Flour',
+        price: 5,
+        description: 'Ground pearl millet flour with a deep, earthy grain character.',
+        image: 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=800&q=80',
+        credit: 'Unsplash — Pearl Millet Grain & Flour'
+      },
+      {
+        id: 'ragi-flour',
+        category: 'flours',
+        categoryName: 'Flours',
+        name: 'Ragi Flour',
+        price: 5,
+        description: 'Milled finger millet flour suited for rotis, porridges, and baking.',
+        image: 'https://images.unsplash.com/photo-1607672632458-9eb56696346b?auto=format&fit=crop&w=800&q=80',
+        credit: 'Unsplash — Finger Millet Flour'
+      },
+      {
+        id: 'whole-wheat-atta',
+        category: 'flours',
+        categoryName: 'Flours',
+        name: 'Whole Wheat Atta',
+        price: 5,
+        description: 'Everyday whole-grain wheat flour milled for soft chapatis and phulkas.',
+        image: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80',
+        credit: 'Unsplash — Whole Wheat Atta'
+      },
+      {
+        id: 'multigrain-flour',
+        category: 'flours',
+        categoryName: 'Flours',
+        name: 'Multigrain Flour',
+        price: 6,
+        description: 'Balanced blend of milled grains for hearty daily flatbreads.',
+        image: 'https://images.unsplash.com/photo-1595475207225-428b62bda831?auto=format&fit=crop&w=800&q=80',
+        credit: 'Unsplash — Multigrain Flour Blend'
+      },
+      {
+        id: 'rice-flour',
+        category: 'flours',
+        categoryName: 'Flours',
+        name: 'Rice Flour',
+        price: 5,
+        description: 'Fine white rice flour for crisp crepes, steamed dishes, and batters.',
+        image: 'https://images.unsplash.com/photo-1516684732162-798a0062be99?auto=format&fit=crop&w=800&q=80',
+        credit: 'Unsplash — Fine White Rice Flour'
+      }
+    ];
+
+    const SCENE_CREDITS = [
+      { label: 'Hero Culinary Scene', url: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d' },
+      { label: 'Nourish Grain Aperture', url: 'https://images.unsplash.com/photo-1586201375761-83865001e31c' },
+      { label: 'Nature 01 — Earth / Soil', url: 'https://images.unsplash.com/photo-1464226184884-fa280b87c399' },
+      { label: 'Nature 02 — Water', url: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b' },
+      { label: 'Nature 03 — Sunlight', url: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef' },
+      { label: 'Nature 04 — Leaf', url: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc' },
+      { label: 'Abundance — Hearth', url: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84' },
+      { label: 'Abundance — Table', url: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1' }
+    ];
+
+    /* ========================================================================
+       2. APPLICATION STATE & PERSISTENT CART
+       ======================================================================== */
+    const STORAGE_KEY = 'vasuq_cart_v1';
+    let cart = [];
+    let currentRoute = '#/';
+    let lenisInstance = null;
+    let activeModalProduct = null;
+    let modalQty = 1;
+    let lastFlipSourceImg = null;
+    let checkoutMode = 'bag'; // 'bag' | 'checkout' | 'confirmed'
+
+    function loadCart() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        cart = raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        cart = [];
+      }
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function getCartCount() {
+      return cart.reduce((sum, item) => sum + item.qty, 0);
+    }
+
+    function getCartSubtotal() {
+      return cart.reduce((sum, item) => {
+        const p = PRODUCTS.find(x => x.id === item.id);
+        return sum + (p ? p.price * item.qty : 0);
+      }, 0);
+    }
+
+    function updateCartBadge(animateRoll = false) {
+      const el = document.getElementById('cart-count-num');
+      if (!el) return;
+      const nextCount = getCartCount();
+      if (animateRoll && window.gsap) {
+        gsap.to(el, {
+          y: '-100%',
+          duration: 0.18,
+          ease: 'power2.in',
+          onComplete: () => {
+            el.textContent = nextCount;
+            gsap.fromTo(el, { y: '100%' }, { y: '0%', duration: 0.28, ease: 'reveal' });
+          }
+        });
+      } else {
+        el.textContent = nextCount;
+      }
+    }
+
+    function addToCart(productId, qty = 1, sourceImgEl = null) {
+      const existing = cart.find(i => i.id === productId);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({ id: productId, qty });
+      }
+      saveCart();
+      if (sourceImgEl) {
+        flyToBag(sourceImgEl);
+      }
+      updateCartBadge(true);
+      renderCartDrawer();
+    }
+
+    function setCartQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+      }
+      saveCart();
+      updateCartBadge(true);
+      renderCartDrawer();
+    }
+
+    function removeCartItem(productId) {
+      cart = cart.filter(i => i.id !== productId);
+      saveCart();
+      updateCartBadge(true);
+      renderCartDrawer();
+    }
+
+    /* ========================================================================
+       3. FLY-TO-BAG ANIMATION
+       ======================================================================== */
+    function flyToBag(sourceImgEl) {
+      if (!window.gsap || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const cartBtn = document.getElementById('cart-trigger');
+      if (!cartBtn || !sourceImgEl) return;
+
+      const sRect = sourceImgEl.getBoundingClientRect();
+      const cRect = cartBtn.getBoundingClientRect();
+
+      const clone = document.createElement('img');
+      clone.src = sourceImgEl.src;
+      clone.className = 'fly-clone';
+      clone.style.left = `${sRect.left}px`;
+      clone.style.top = `${sRect.top}px`;
+      clone.style.width = `${Math.min(sRect.width, 120)}px`;
+      clone.style.height = `${Math.min(sRect.height, 150)}px`;
+      document.body.appendChild(clone);
+
+      const dx = cRect.left + cRect.width / 2 - (sRect.left + Math.min(sRect.width, 120) / 2);
+      const dy = cRect.top + cRect.height / 2 - (sRect.top + Math.min(sRect.height, 150) / 2);
+
+      gsap.to(clone, {
+        x: dx,
+        y: dy,
+        scale: 0.18,
+        opacity: 0.2,
+        duration: 0.65,
+        ease: 'transition',
+        onComplete: () => clone.remove()
+      });
+    }
+
+    /* ========================================================================
+       4. RENDER SHOP CATEGORY VIEWS
+       ======================================================================== */
+    function renderStandardCard(p) {
+      return `
+        <article class="product-card" data-product-id="${p.id}">
+          <button type="button" class="product-img-btn" data-open-product="${p.id}" aria-label="View details for ${p.name}">
+            <div class="photo-frame photo-ratio-4-5">
+              <img src="${p.image}" alt="${p.name}" loading="lazy" />
+              <span class="rep-label">Representative image</span>
+            </div>
+          </button>
+          <div class="product-meta-row">
+            <button type="button" class="product-name-roll t-product" data-open-product="${p.id}">
+              <span class="product-name-inner">${p.name}</span>
+              <span class="product-name-inner product-name-clone" aria-hidden="true">${p.name}</span>
+            </button>
+            <span class="t-ui">$${p.price}</span>
+          </div>
+          <p class="t-body product-desc">${p.description}</p>
+          <div class="product-atc-wrap">
+            <button type="button" class="btn btn-primary" data-quick-add="${p.id}">Add to Cart</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderReadyToCookCard(p) {
+      return `
+        <article class="product-card" data-product-id="${p.id}">
+          <div class="wipe-stage" data-wipe-card>
+            <div class="photo-frame wipe-img-base">
+              <img src="${p.image}" alt="${p.name} dry mix" loading="lazy" />
+              <span class="rep-label">Representative image — Dry Mix</span>
+            </div>
+            <div class="photo-frame wipe-img-cooked">
+              <img src="${p.cookedImage}" alt="${p.name} cooked dish" loading="lazy" />
+              <span class="rep-label">Representative image — Cooked</span>
+            </div>
+            <button type="button" class="wipe-toggle-btn" data-wipe-toggle>See Cooked</button>
+          </div>
+          <div class="product-meta-row">
+            <button type="button" class="product-name-roll t-product" data-open-product="${p.id}">
+              <span class="product-name-inner">${p.name}</span>
+              <span class="product-name-inner product-name-clone" aria-hidden="true">${p.name}</span>
+            </button>
+            <span class="t-ui">$${p.price}</span>
+          </div>
+          <p class="t-body product-desc">${p.description}</p>
+          <div class="product-atc-wrap" style="display:flex; gap:var(--s-2); flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" data-quick-add="${p.id}">Add to Cart</button>
+            <button type="button" class="btn btn-secondary" data-open-product="${p.id}">Details</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderAllShopViews() {
+      // 1. Diwali (Maroon)
+      const diwaliItems = PRODUCTS.filter(p => p.category === 'diwali');
+      document.getElementById('view-diwali').innerHTML = `
+        <div class="container">
+          <div class="shop-header">
+            <div>
+              <div class="t-eyebrow text-gold">01 / Festive Collection</div>
+              <h1 class="t-section" style="margin-top: var(--s-2);">DIWALI PRODUCTS</h1>
+            </div>
+            <div>
+              <p class="t-body">Warm, lamp-lit festive snacks and confections prepared for Diwali gatherings.</p>
+              <p class="t-eyebrow text-gold" style="margin-top: var(--s-2);">Diwali prices are stand-ins to be confirmed.</p>
+            </div>
+          </div>
+          <div class="grid-diwali">
+            ${diwaliItems.map(renderStandardCard).join('')}
+          </div>
+        </div>
+      `;
+
+      // 2. Ready to Eat (Ivory)
+      const rteItems = PRODUCTS.filter(p => p.category === 'ready-to-eat');
+      document.getElementById('view-ready-to-eat').innerHTML = `
+        <div class="container">
+          <div class="shop-header">
+            <div>
+              <div class="t-eyebrow">02 / Everyday Crisp</div>
+              <h1 class="t-section" style="margin-top: var(--s-2);">READY TO EAT</h1>
+            </div>
+            <p class="t-body">Light, toasted, and baked snacks ready straight from the pack with a brisk everyday rhythm.</p>
+          </div>
+          <div class="grid-rte">
+            ${rteItems.map(renderStandardCard).join('')}
+          </div>
+        </div>
+      `;
+
+      // 3. Ready to Cook (Forest)
+      const rtcItems = PRODUCTS.filter(p => p.category === 'ready-to-cook');
+      document.getElementById('view-ready-to-cook').innerHTML = `
+        <div class="container">
+          <div class="shop-header">
+            <div>
+              <div class="t-eyebrow text-gold">03 / Dry Mix to Cooked Dish</div>
+              <h1 class="t-section" style="margin-top: var(--s-2);">READY TO COOK</h1>
+            </div>
+            <p class="t-body">Move across any photograph—or tap the toggle—to wipe from dry mix to cooked dish.</p>
+          </div>
+          <div class="grid-rtc">
+            ${rtcItems.map(renderReadyToCookCard).join('')}
+          </div>
+        </div>
+      `;
+
+      // 4. Flours (Black — 6 Tall Macro Accordion Panels)
+      const flourItems = PRODUCTS.filter(p => p.category === 'flours');
+      document.getElementById('view-flours').innerHTML = `
+        <div class="container">
+          <div class="shop-header">
+            <div>
+              <div class="t-eyebrow text-gold">04 / Six Stone-Milled Staples</div>
+              <h1 class="t-section" style="margin-top: var(--s-2);">FLOURS</h1>
+            </div>
+            <p class="t-body">Hover or tap any panel to open the macro grain view and add directly to your bag.</p>
+          </div>
+          <div class="flours-accordion" id="flours-accordion">
+            ${flourItems.map((p, idx) => `
+              <article class="flour-panel ${idx === 0 ? 'is-open' : ''}" data-flour-panel tabindex="0">
+                <div class="photo-frame flour-panel-bg">
+                  <img src="${p.image}" alt="${p.name}" loading="lazy" />
+                  <span class="rep-label">Representative image</span>
+                </div>
+                <div class="flour-panel-content">
+                  <div class="product-meta-row">
+                    <h2 class="t-product">${p.name}</h2>
+                    <span class="t-ui text-gold">$${p.price}</span>
+                  </div>
+                  <div class="flour-panel-details">
+                    <p class="t-body" style="margin-bottom: var(--s-2);">${p.description}</p>
+                    <div style="display:flex; gap:var(--s-2); flex-wrap:wrap;">
+                      <button type="button" class="btn btn-primary" data-quick-add="${p.id}">Add to Cart</button>
+                      <button type="button" class="btn btn-secondary" data-open-product="${p.id}">Details</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      bindShopInteractions();
+    }
+
+    function bindShopInteractions() {
+      // Ready-to-Cook interactive wipe
+      document.querySelectorAll('[data-wipe-card]').forEach(stage => {
+        const cookedLayer = stage.querySelector('.wipe-img-cooked');
+        const toggleBtn = stage.querySelector('[data-wipe-toggle]');
+
+        stage.addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          const rect = stage.getBoundingClientRect();
+          const pct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+          cookedLayer.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+        });
+
+        stage.addEventListener('pointerleave', () => {
+          if (!stage.classList.contains('is-cooked')) {
+            cookedLayer.style.clipPath = '';
+          }
+        });
+
+        toggleBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isCooked = stage.classList.toggle('is-cooked');
+          cookedLayer.style.clipPath = isCooked ? 'inset(0 0% 0 0)' : 'inset(0 100% 0 0)';
+          toggleBtn.textContent = isCooked ? 'See Dry Mix' : 'See Cooked';
+        });
+      });
+
+      // Flours accordion
+      const flourPanels = document.querySelectorAll('[data-flour-panel]');
+      flourPanels.forEach(panel => {
+        const activate = () => {
+          flourPanels.forEach(p => p.classList.remove('is-open'));
+          panel.classList.add('is-open');
+        };
+        panel.addEventListener('mouseenter', () => {
+          if (window.matchMedia('(hover: hover)').matches) activate();
+        });
+        panel.addEventListener('click', activate);
+        panel.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activate();
+          }
+        });
+      });
+    }
+
+    /* ========================================================================
+       5. PRODUCT DETAIL MODAL (GSAP Flip Photograph Carry)
+       ======================================================================== */
+    function openProductModal(productId, sourceImgEl = null) {
+      const p = PRODUCTS.find(x => x.id === productId);
+      if (!p) return;
+
+      activeModalProduct = p;
+      modalQty = 1;
+      lastFlipSourceImg = sourceImgEl;
+
+      const modal = document.getElementById('product-modal');
+      const modalImg = document.getElementById('modal-product-img');
+
+      document.getElementById('modal-category-label').textContent = p.categoryName;
+      document.getElementById('modal-product-title').textContent = p.name;
+      document.getElementById('modal-product-price').textContent = `$${p.price}`;
+      document.getElementById('modal-product-desc').textContent = p.description;
+      document.getElementById('modal-qty-val').textContent = '1';
+      document.getElementById('modal-diwali-note').style.display = p.category === 'diwali' ? 'block' : 'none';
+      modalImg.src = p.image;
+      modalImg.alt = p.name;
+
+      document.body.classList.add('no-scroll');
+      if (lenisInstance) lenisInstance.stop();
+
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (window.Flip && sourceImgEl && !reduced) {
+        const state = Flip.getState(sourceImgEl);
+        modal.classList.add('is-open');
+        gsap.to(modal, { opacity: 1, duration: 0.35, ease: 'power2.out' });
+        Flip.from(state, {
+          targets: modalImg,
+          duration: 0.75,
+          ease: 'transition',
+          scale: true
+        });
+      } else {
+        modal.classList.add('is-open');
+        modal.style.opacity = '1';
+      }
+
+      document.getElementById('modal-close-btn').focus();
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('product-modal');
+      gsap.to(modal, {
+        opacity: 0,
+        duration: 0.28,
+        onComplete: () => {
+          modal.classList.remove('is-open');
+          document.body.classList.remove('no-scroll');
+          if (lenisInstance) lenisInstance.start();
+        }
+      });
+    }
+
+    /* ========================================================================
+       6. CART DRAWER & DEMO CHECKOUT (WITH ROOT DRAW SVG)
+       ======================================================================== */
+    function openCartDrawer() {
+      checkoutMode = 'bag';
+      renderCartDrawer();
+      document.getElementById('cart-backdrop').classList.add('is-open');
+      document.getElementById('cart-drawer').classList.add('is-open');
+      document.body.classList.add('no-scroll');
+      if (lenisInstance) lenisInstance.stop();
+      document.getElementById('cart-close-btn').focus();
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cart-backdrop').classList.remove('is-open');
+      document.getElementById('cart-drawer').classList.remove('is-open');
+      document.body.classList.remove('no-scroll');
+      if (lenisInstance) lenisInstance.start();
+    }
+
+    function renderCartDrawer() {
+      const body = document.getElementById('cart-body');
+      const foot = document.getElementById('cart-foot');
+
+      if (checkoutMode === 'confirmed') {
+        body.innerHTML = `
+          <div class="root-confirm">
+            <svg width="120" height="160" viewBox="0 0 120 160" fill="none" aria-hidden="true">
+              <path id="root-svg-path" d="M60 8 C60 44, 60 64, 60 96 M60 54 C42 66, 26 78, 18 106 M60 68 C78 80, 92 94, 102 122 M60 96 C52 116, 44 132, 36 152 M60 96 C68 118, 78 134, 86 150" stroke="#C9A04E" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <div class="t-eyebrow text-gold">Demo Order Recorded</div>
+            <h3 class="t-product">THIS ONE GREW FOR YOU.</h3>
+            <p class="t-body" style="opacity: 0.8;">No payment or card details were collected. Thank you for exploring the VASUQ demo storefront.</p>
+          </div>
+        `;
+        foot.innerHTML = `<button type="button" class="btn btn-primary" id="confirm-continue-btn">Return to Shop</button>`;
+
+        // Root draw SVG animation
+        const path = document.getElementById('root-svg-path');
+        if (path && window.gsap) {
+          gsap.fromTo(path, { strokeDashoffset: 420 }, { strokeDashoffset: 0, duration: 1.4, ease: 'reveal' });
+        }
+
+        document.getElementById('confirm-continue-btn').addEventListener('click', () => {
+          closeCartDrawer();
+        });
+        return;
+      }
+
+      if (cart.length === 0) {
+        body.innerHTML = `
+          <div class="photo-frame" style="aspect-ratio: 16 / 10;">
+            <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80" alt="VASUQ Indian spices" />
+          </div>
+          <p class="t-body">Your bag is currently empty. Begin with one of our four collections:</p>
+          <div style="display:flex; flex-direction:column; gap:var(--s-1);">
+            <button type="button" class="btn btn-secondary" data-cart-nav="#/diwali">Diwali Products</button>
+            <button type="button" class="btn btn-secondary" data-cart-nav="#/ready-to-eat">Ready to Eat</button>
+            <button type="button" class="btn btn-secondary" data-cart-nav="#/ready-to-cook">Ready to Cook</button>
+            <button type="button" class="btn btn-secondary" data-cart-nav="#/flours">Flours</button>
+          </div>
+        `;
+        foot.innerHTML = '';
+        body.querySelectorAll('[data-cart-nav]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            closeCartDrawer();
+            navigateTo(btn.getAttribute('data-cart-nav'));
+          });
+        });
+        return;
+      }
+
+      if (checkoutMode === 'checkout') {
+        body.innerHTML = `
+          <div class="demo-banner">DEMO CHECKOUT — NO PAYMENT OR CARD DETAILS TAKEN</div>
+          <form id="demo-checkout-form" style="display:flex; flex-direction:column; gap:var(--s-3);">
+            <div class="form-field">
+              <label for="co-name" class="t-eyebrow">Full Name</label>
+              <input id="co-name" class="form-input" type="text" required placeholder="Aarav Deshmukh" />
+            </div>
+            <div class="form-field">
+              <label for="co-email" class="t-eyebrow">Email Address</label>
+              <input id="co-email" class="form-input" type="email" required placeholder="aarav@example.com" />
+            </div>
+            <div class="form-field">
+              <label for="co-note" class="t-eyebrow">Delivery Note (Optional)</label>
+              <input id="co-note" class="form-input" type="text" placeholder="Leave at front desk" />
+            </div>
+            <div style="display:flex; justify-content:space-between; border-top:1px solid var(--line-dark); padding-top:var(--s-2);">
+              <span class="t-ui">Demo Subtotal</span>
+              <span class="t-ui text-gold">$${getCartSubtotal()}</span>
+            </div>
+            <button type="submit" class="btn btn-primary">Place Demo Order</button>
+            <button type="button" class="btn btn-secondary" id="co-back-btn">Back to Bag</button>
+          </form>
+        `;
+        foot.innerHTML = '';
+
+        document.getElementById('co-back-btn').addEventListener('click', () => {
+          checkoutMode = 'bag';
+          renderCartDrawer();
+        });
+
+        document.getElementById('demo-checkout-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          cart = [];
+          saveCart();
+          updateCartBadge(true);
+          checkoutMode = 'confirmed';
+          renderCartDrawer();
+        });
+        return;
+      }
+
+      // Standard Bag View
+      body.innerHTML = cart.map(item => {
+        const p = PRODUCTS.find(x => x.id === item.id);
+        if (!p) return '';
+        return `
+          <div class="cart-item">
+            <div class="photo-frame cart-item-img">
+              <img src="${p.image}" alt="${p.name}" />
+            </div>
+            <div style="display:flex; flex-direction:column; justify-content:space-between; gap:var(--s-1);">
+              <div style="display:flex; justify-content:space-between; gap:var(--s-1);">
+                <strong class="t-ui">${p.name}</strong>
+                <span class="t-ui text-gold">$${p.price * item.qty}</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div class="qty-control" style="height:44px;">
+                  <button type="button" class="qty-btn" data-cart-dec="${p.id}" aria-label="Decrease ${p.name}">−</button>
+                  <span class="qty-val">${item.qty}</span>
+                  <button type="button" class="qty-btn" data-cart-inc="${p.id}" aria-label="Increase ${p.name}">+</button>
+                </div>
+                <button type="button" class="t-eyebrow" style="min-height:44px; opacity:0.7;" data-cart-rem="${p.id}">Remove</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      foot.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:baseline;">
+          <span class="t-eyebrow">Subtotal</span>
+          <span class="t-product text-gold">$${getCartSubtotal()}</span>
+        </div>
+        <button type="button" class="btn btn-primary" id="start-checkout-btn">Proceed to Demo Checkout</button>
+      `;
+
+      body.querySelectorAll('[data-cart-inc]').forEach(b => b.addEventListener('click', () => setCartQty(b.dataset.cartInc, 1)));
+      body.querySelectorAll('[data-cart-dec]').forEach(b => b.addEventListener('click', () => setCartQty(b.dataset.cartDec, -1)));
+      body.querySelectorAll('[data-cart-rem]').forEach(b => b.addEventListener('click', () => removeCartItem(b.dataset.cartRem)));
+      document.getElementById('start-checkout-btn').addEventListener('click', () => {
+        checkoutMode = 'checkout';
+        renderCartDrawer();
+      });
+    }
+
+    /* ========================================================================
+       7. CLIENT-SIDE ROUTER WITH MAROON CURTAIN TRANSITION
+       ======================================================================== */
+    const ROUTE_META = {
+      '#/': { viewId: 'view-home', title: 'VASUQ', lightNav: false },
+      '#/diwali': { viewId: 'view-diwali', title: 'DIWALI PRODUCTS', lightNav: false },
+      '#/ready-to-eat': { viewId: 'view-ready-to-eat', title: 'READY TO EAT', lightNav: true },
+      '#/ready-to-cook': { viewId: 'view-ready-to-cook', title: 'READY TO COOK', lightNav: false },
+      '#/flours': { viewId: 'view-flours', title: 'FLOURS', lightNav: false }
+    };
+
+    let isTransitioning = false;
+
+    function applyRouteImmediate(hash) {
+      const targetHash = ROUTE_META[hash] ? hash : '#/';
+      currentRoute = targetHash;
+      const meta = ROUTE_META[targetHash];
+
+      document.querySelectorAll('.view-section').forEach(v => v.classList.remove('is-active'));
+      document.getElementById(meta.viewId).classList.add('is-active');
+
+      const nav = document.getElementById('site-nav');
+      nav.classList.toggle('nav-light', meta.lightNav);
+      nav.classList.remove('is-hidden');
+
+      document.querySelectorAll('.nav-link').forEach(a => {
+        a.classList.toggle('is-active', a.getAttribute('data-route') === targetHash);
+      });
+
+      window.scrollTo(0, 0);
+      if (lenisInstance) lenisInstance.scrollTo(0, { immediate: true });
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+    }
+
+    function navigateTo(hash) {
+      const targetHash = ROUTE_META[hash] ? hash : '#/';
+      if (targetHash === currentRoute || isTransitioning) return;
+
+      closeMobileMenu();
+      const meta = ROUTE_META[targetHash];
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!window.gsap || reduced) {
+        window.location.hash = targetHash;
+        applyRouteImmediate(targetHash);
+        return;
+      }
+
+      isTransitioning = true;
+      const curtain = document.getElementById('page-curtain');
+      const titleEl = document.getElementById('page-curtain-title');
+      titleEl.textContent = meta.title;
+
+      const isMobile = window.innerWidth < 768;
+      const dur = isMobile ? 0.65 : 0.9;
+
+      const tl = gsap.timeline({
+        onComplete: () => {
+          isTransitioning = false;
+        }
+      });
+
+      tl.set(curtain, { y: '100%' })
+        .set(titleEl, { opacity: 0, y: 24 })
+        .to(curtain, { y: '0%', duration: dur * 0.55, ease: 'transition' })
+        .to(titleEl, { opacity: 1, y: 0, duration: 0.35, ease: 'reveal' }, '-=0.22')
+        .add(() => {
+          window.location.hash = targetHash;
+          applyRouteImmediate(targetHash);
+        })
+        .to(titleEl, { opacity: 0, y: -24, duration: 0.25, ease: 'power2.in' }, '+=0.15')
+        .to(curtain, { y: '-100%', duration: dur * 0.55, ease: 'transition' });
+    }
+
+    /* ========================================================================
+       8. MOBILE MENU
+       ======================================================================== */
+    function openMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('mobile-menu-btn');
+      menu.classList.add('is-open');
+      menu.setAttribute('aria-hidden', 'false');
+      btn.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('no-scroll');
+
+      if (window.gsap) {
+        gsap.to(menu, { y: '0%', duration: 0.6, ease: 'transition' });
+        gsap.to('.mobile-menu-link', { y: '0%', duration: 0.8, stagger: 0.06, ease: 'reveal', delay: 0.15 });
+      } else {
+        menu.style.transform = 'translateY(0%)';
+      }
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('mobile-menu-btn');
+      if (!menu.classList.contains('is-open')) return;
+      menu.classList.remove('is-open');
+      menu.setAttribute('aria-hidden', 'true');
+      btn.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('no-scroll');
+
+      if (window.gsap) {
+        gsap.to(menu, { y: '-100%', duration: 0.5, ease: 'transition' });
+        gsap.set('.mobile-menu-link', { y: '110%' });
+      } else {
+        menu.style.transform = 'translateY(-100%)';
+      }
+    }
+
+    /* ========================================================================
+       9. WEBGL LIQUID DISSOLVE SHADER (ROOTED IN NATURE)
+       ======================================================================== */
+    function initNatureWebGL() {
+      const canvas = document.getElementById('nature-webgl');
+      const fallback = document.getElementById('nature-fallback-stack');
+      const isTouch = !window.matchMedia('(pointer: fine)').matches;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // On mobile / touch / reduced-motion, use crisp clip-path wipe fallback
+      if (!canvas || isTouch || reduced || window.innerWidth < 1024) {
+        if (canvas) canvas.style.display = 'none';
+        return null;
+      }
+
+      const gl = canvas.getContext('webgl', { alpha: false, antialias: false });
+      if (!gl) {
+        canvas.style.display = 'none';
+        return null;
+      }
+
+      const vsSource = `
+        attribute vec2 a_pos;
+        varying vec2 v_uv;
+        void main() {
+          v_uv = a_pos * 0.5 + 0.5;
+          v_uv.y = 1.0 - v_uv.y;
+          gl_Position = vec4(a_pos, 0.0, 1.0);
+        }
+      `;
+
+      const fsSource = `
+        precision mediump float;
+        varying vec2 v_uv;
+        uniform sampler2D u_texA;
+        uniform sampler2D u_texB;
+        uniform float u_mix;
+        uniform float u_time;
+
+        void main() {
+          float wave = sin(v_uv.y * 10.0 + u_time * 1.4) * 0.035 + cos(v_uv.x * 8.0 - u_time) * 0.025;
+          float disp = u_mix * (1.0 - u_mix) * 2.4;
+          vec2 uvA = v_uv + vec2(wave * disp, wave * disp * 0.6);
+          vec2 uvB = v_uv - vec2(wave * disp, wave * disp * 0.6);
+          vec4 colA = texture2D(u_texA, clamp(uvA, 0.0, 1.0));
+          vec4 colB = texture2D(u_texB, clamp(uvB, 0.0, 1.0));
+          vec4 col = mix(colA, colB, smoothstep(0.0, 1.0, u_mix));
+          // Warm side-light & deep shadow grading
+          col.rgb *= vec3(1.02, 0.98, 0.91);
+          col.rgb = (col.rgb - 0.5) * 1.12 + 0.46;
+          gl_FragColor = col;
+        }
+      `;
+
+      function compile(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return s;
+      }
+
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSource));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSource));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, 'a_pos');
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+      const urls = [
+        'https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1200&q=80'
+      ];
+
+      const textures = [];
+      let loadedCount = 0;
+
+      urls.forEach((url, i) => {
+        const tex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        textures[i] = tex;
+
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+          loadedCount++;
+          if (loadedCount === urls.length) {
+            fallback.style.display = 'none';
+          }
+        };
+        img.onerror = () => {
+          canvas.style.display = 'none';
+        };
+        img.src = url;
+      });
+
+      const uTexA = gl.getUniformLocation(prog, 'u_texA');
+      const uTexB = gl.getUniformLocation(prog, 'u_texB');
+      const uMix = gl.getUniformLocation(prog, 'u_mix');
+      const uTime = gl.getUniformLocation(prog, 'u_time');
+
+      let progress = 0;
+      let isVisible = false;
+      let rafId = null;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        canvas.width = Math.floor(canvas.clientWidth * dpr);
+        canvas.height = Math.floor(canvas.clientHeight * dpr);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const io = new IntersectionObserver(entries => {
+        isVisible = entries[0].isIntersecting;
+        if (isVisible && !rafId) loop(0);
+      }, { threshold: 0.01 });
+      io.observe(document.getElementById('scene-nature'));
+
+      function loop(t) {
+        if (!isVisible) {
+          rafId = null;
+          return;
+        }
+        if (loadedCount === urls.length) {
+          const scaled = Math.min(2.999, Math.max(0, progress * 3));
+          const idxA = Math.floor(scaled);
+          const idxB = Math.min(3, idxA + 1);
+          const mixVal = scaled - idxA;
+
+          gl.activeTexture(gl.TEXTURE0);
+          gl.bindTexture(gl.TEXTURE_2D, textures[idxA]);
+          gl.uniform1i(uTexA, 0);
+
+          gl.activeTexture(gl.TEXTURE1);
+          gl.bindTexture(gl.TEXTURE_2D, textures[idxB]);
+          gl.uniform1i(uTexB, 1);
+
+          gl.uniform1f(uMix, mixVal);
+          gl.uniform1f(uTime, t * 0.001);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        }
+        rafId = requestAnimationFrame(loop);
+      }
+
+      return {
+        setProgress: (p) => { progress = p; }
+      };
+    }
+
+    /* ========================================================================
+       10. GSAP CHOREOGRAPHY, LENIS & RESPONSIVE MATCHMEDIA
+       ======================================================================== */
+    function splitTextToMasks(el, byWord = false) {
+      const text = el.textContent.trim();
+      const parts = byWord ? text.split(' ') : text.split('');
+      el.innerHTML = parts.map(part => {
+        const safe = part === ' ' ? '&nbsp;' : part;
+        const suffix = byWord ? '&nbsp;' : '';
+        return `<span class="split-mask"><span class="split-unit">${safe}</span></span>${suffix}`;
+      }).join('');
+      return el.querySelectorAll('.split-unit');
+    }
+
+    function initMagneticButtons() {
+      if (!window.matchMedia('(pointer: fine)').matches || !window.gsap) return;
+      document.querySelectorAll('.magnetic-btn').forEach(btn => {
+        const xTo = gsap.quickTo(btn, 'x', { duration: 0.35, ease: 'power3.out' });
+        const yTo = gsap.quickTo(btn, 'y', { duration: 0.35, ease: 'power3.out' });
+
+        btn.addEventListener('mousemove', (e) => {
+          const r = btn.getBoundingClientRect();
+          const dx = (e.clientX - (r.left + r.width / 2)) * 0.22;
+          const dy = (e.clientY - (r.top + r.height / 2)) * 0.22;
+          xTo(dx);
+          yTo(dy);
+        });
+        btn.addEventListener('mouseleave', () => {
+          xTo(0);
+          yTo(0);
+        });
+      });
+    }
+
+    function initPreloader(onHeroReveal) {
+      const preloader = document.getElementById('preloader');
+      const skipBtn = document.getElementById('preloader-skip');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const alreadySeen = sessionStorage.getItem('vasuq_seen') === '1';
+
+      function finish() {
+        sessionStorage.setItem('vasuq_seen', '1');
+        preloader.classList.add('is-done');
+        onHeroReveal();
+      }
+
+      if (alreadySeen || reduced || !window.gsap) {
+        finish();
+        return;
+      }
+
+      const tl = gsap.timeline({ onComplete: finish });
+      tl.to('.preloader-letter', {
+        y: '0%',
+        duration: 0.75,
+        stagger: 0.05,
+        ease: 'reveal'
+      })
+      .to('.preloader-letter', {
+        opacity: 0,
+        duration: 0.25
+      }, '+=0.2')
+      .to('#preloader-top', { y: '-100%', duration: 0.65, ease: 'transition' }, '-=0.1')
+      .to('#preloader-bottom', { y: '100%', duration: 0.65, ease: 'transition' }, '<');
+
+      skipBtn.addEventListener('click', () => {
+        tl.kill();
+        finish();
+      });
+    }
+
+    function playHeroSlatReveal() {
+      const slats = document.querySelectorAll('.hero-slat');
+      if (!window.gsap || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        slats.forEach(s => s.style.transform = 'scaleY(0)');
+        return;
+      }
+      gsap.to(slats, {
+        scaleY: 0,
+        duration: 1.1,
+        stagger: 0.07,
+        ease: 'reveal'
+      });
+    }
+
+    function initScrollStory() {
+      if (!window.gsap || !window.ScrollTrigger) return;
+
+      gsap.registerPlugin(ScrollTrigger, Flip, CustomEase);
+      CustomEase.create('reveal', '0.16, 1, 0.3, 1');
+      CustomEase.create('transition', '0.76, 0, 0.24, 1');
+
+      // Lenis smooth scroll on desktop pointer devices only
+      const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (window.Lenis && isFinePointer && !reduced) {
+        lenisInstance = new Lenis({ lerp: 0.1, smoothWheel: true });
+        lenisInstance.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => {
+          lenisInstance.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+      }
+
+      // Hide nav on scroll down, return on scroll up
+      let lastY = window.scrollY;
+      const nav = document.getElementById('site-nav');
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        if (y > 120 && y > lastY) {
+          nav.classList.add('is-hidden');
+        } else {
+          nav.classList.remove('is-hidden');
+        }
+        lastY = y;
+      }, { passive: true });
+
+      const webglCtrl = initNatureWebGL();
+
+      // Responsive choreography via gsap.matchMedia()
+      const mm = gsap.matchMedia();
+
+      mm.add({
+        isDesktop: '(min-width: 1024px) and (prefers-reduced-motion: no-preference)',
+        isMobile: '(max-width: 1023px) and (prefers-reduced-motion: no-preference)',
+        reduceMotion: '(prefers-reduced-motion: reduce)'
+      }, (context) => {
+        const { isDesktop, isMobile, reduceMotion } = context.conditions;
+        if (reduceMotion) return;
+
+        // --- SCENE 3: NOURISH (Split + Slam + SVG Aperture) ---
+        const nourishTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: '#scene-nourish',
+            start: 'top top',
+            end: isDesktop ? '+=240%' : '+=140%',
+            pin: true,
+            scrub: 0.6
+          }
+        });
+
+        nourishTl
+          .to('.nourish-half-top', { y: '-42vh', opacity: 0.15, duration: 1, ease: 'none' }, 0)
+          .to('.nourish-half-bottom', { y: '42vh', opacity: 0.15, duration: 1, ease: 'none' }, 0)
+          .to('.nourish-slam', { opacity: 1, scale: 1, duration: 0.7, ease: 'reveal' }, 0.35)
+          .to('.nourish-slam', { opacity: 0, duration: 0.4 }, 1.2)
+          .to('#nourish-aperture-wrap', { opacity: 1, duration: 0.35 }, 1.25)
+          .to('#aperture-text-group', { scale: isDesktop ? 24 : 16, duration: 1.8, ease: 'power2.in' }, 1.45);
+
+        // --- SCENE 4: ROOTED IN NATURE ---
+        const natureHeadline = document.getElementById('nature-headline');
+        const units = splitTextToMasks(natureHeadline, isMobile);
+        gsap.set(units, { y: '115%' });
+
+        const steps = document.querySelectorAll('.nature-step');
+        const fallbackSlides = document.querySelectorAll('.nature-fallback-slide');
+
+        const natureTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: '#scene-nature',
+            start: 'top top',
+            end: isDesktop ? '+=220%' : '+=130%',
+            pin: true,
+            scrub: 0.5,
+            onUpdate: (self) => {
+              if (webglCtrl) webglCtrl.setProgress(self.progress);
+              const idx = Math.min(3, Math.floor(self.progress * 4));
+              steps.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+
+              // Fallback clip-path soft wipe
+              if (!webglCtrl) {
+                fallbackSlides.forEach((slide, i) => {
+                  if (i === 0) return;
+                  const start = (i - 1) / 3;
+                  const local = Math.max(0, Math.min(1, (self.progress - start) * 3));
+                  slide.style.clipPath = `inset(${(1 - local) * 100}% 0 0 0)`;
+                });
+              }
+            }
+          }
+        });
+
+        natureTl.to(units, {
+          y: '0%',
+          stagger: isMobile ? 0.08 : 0.025,
+          duration: 0.6,
+          ease: 'reveal'
+        }, 0.1);
+
+        // --- SCENE 5A: SPEED MARQUEE ---
+        const marqueeTrack = document.getElementById('marquee-track');
+        gsap.to(marqueeTrack, {
+          xPercent: -35,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#scene-marquee',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: isDesktop ? 0.4 : 0.9
+          }
+        });
+
+        // --- SCENE 5B: INSPIRED BY ABUNDANCE (Horizontal Scroll on Desktop) ---
+        if (isDesktop) {
+          const gallery = document.getElementById('abundance-gallery');
+          const scrollDist = () => Math.max(0, gallery.scrollWidth - window.innerWidth + 120);
+
+          gsap.to(gallery, {
+            x: () => -scrollDist(),
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#scene-abundance',
+              start: 'top top',
+              end: () => `+=${scrollDist()}`,
+              pin: true,
+              scrub: 0.7,
+              invalidateOnRefresh: true
+            }
+          });
+
+          gsap.to('#abundance-bg-text', {
+            xPercent: -25,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#scene-abundance',
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.5
+            }
+          });
+        }
+
+        // --- SCENE 6: STORY TO SHELF & STACKED PANELS ---
+        gsap.from('#shelf-carry-img', {
+          scale: 1.18,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#scene-shelf',
+            start: 'top bottom',
+            end: 'top 25%',
+            scrub: 0.6
+          }
+        });
+
+        const panels = gsap.utils.toArray('.cat-panel');
+        panels.forEach((panel, i) => {
+          if (i === panels.length - 1) return;
+          gsap.to(panel, {
+            scale: 0.94,
+            opacity: 0.55,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: panels[i + 1],
+              start: 'top 85%',
+              end: 'top 15%',
+              scrub: true
+            }
+          });
+        });
+      });
+
+      // Refresh ScrollTrigger after fonts and images settle
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => ScrollTrigger.refresh());
+      }
+      window.addEventListener('load', () => ScrollTrigger.refresh());
+    }
+
+    /* ========================================================================
+       11. CREDITS MODAL & GLOBAL EVENT WIRING
+       ======================================================================== */
+    function renderCredits() {
+      const list = document.getElementById('credits-list');
+      const rows = [
+        ...SCENE_CREDITS.map(c => `
+          <div class="credit-row">
+            <strong class="text-gold">${c.label}</strong>
+            <span>Source: ${c.url}</span>
+            <span style="opacity:0.7;">Licence: Unsplash License (Commercial use permitted)</span>
+          </div>
+        `),
+        ...PRODUCTS.map(p => `
+          <div class="credit-row">
+            <strong class="text-gold">${p.name} (Representative image)</strong>
+            <span>${p.credit}</span>
+            <span style="opacity:0.7;">Licence: Unsplash License (Commercial use permitted)</span>
+          </div>
+        `)
+      ];
+      list.innerHTML = rows.join('');
+    }
+
+    function initApp() {
+      loadCart();
+      updateCartBadge(false);
+      renderAllShopViews();
+      renderCredits();
+
+      // Route initial hash
+      applyRouteImmediate(window.location.hash || '#/');
+      window.addEventListener('hashchange', () => {
+        if (!isTransitioning) applyRouteImmediate(window.location.hash || '#/');
+      });
+
+      // Delegated clicks for routes, product detail, and quick add
+      document.addEventListener('click', (e) => {
+        const routeEl = e.target.closest('[data-route]');
+        if (routeEl) {
+          e.preventDefault();
+          navigateTo(routeEl.getAttribute('data-route'));
+          return;
+        }
+
+        const quickAddEl = e.target.closest('[data-quick-add]');
+        if (quickAddEl) {
+          e.stopPropagation();
+          const card = quickAddEl.closest('.product-card, .flour-panel');
+          const img = card ? card.querySelector('img') : null;
+          addToCart(quickAddEl.getAttribute('data-quick-add'), 1, img);
+          return;
+        }
+
+        const openProdEl = e.target.closest('[data-open-product]');
+        if (openProdEl) {
+          e.stopPropagation();
+          const card = openProdEl.closest('.product-card, .flour-panel');
+          const img = card ? card.querySelector('img') : null;
+          openProductModal(openProdEl.getAttribute('data-open-product'), img);
+          return;
+        }
+      });
+
+      // Hero Shop button scrolls to Shelf
+      document.getElementById('hero-shop-btn').addEventListener('click', () => {
+        const shelf = document.getElementById('scene-shelf');
+        if (lenisInstance) {
+          lenisInstance.scrollTo(shelf, { duration: 1.2 });
+        } else {
+          shelf.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+
+      // Mobile menu triggers
+      document.getElementById('mobile-menu-btn').addEventListener('click', openMobileMenu);
+      document.getElementById('mobile-menu-close').addEventListener('click', closeMobileMenu);
+
+      // Cart drawer triggers
+      document.getElementById('cart-trigger').addEventListener('click', openCartDrawer);
+      document.getElementById('cart-close-btn').addEventListener('click', closeCartDrawer);
+      document.getElementById('cart-backdrop').addEventListener('click', closeCartDrawer);
+
+      // Product modal triggers
+      document.getElementById('modal-close-btn').addEventListener('click', closeProductModal);
+      document.getElementById('modal-qty-minus').addEventListener('click', () => {
+        modalQty = Math.max(1, modalQty - 1);
+        document.getElementById('modal-qty-val').textContent = modalQty;
+      });
+      document.getElementById('modal-qty-plus').addEventListener('click', () => {
+        modalQty += 1;
+        document.getElementById('modal-qty-val').textContent = modalQty;
+      });
+      document.getElementById('modal-atc-btn').addEventListener('click', () => {
+        if (!activeModalProduct) return;
+        addToCart(activeModalProduct.id, modalQty, document.getElementById('modal-product-img'));
+        closeProductModal();
+      });
+
+      // Credits modal triggers
+      document.getElementById('open-credits-btn').addEventListener('click', () => {
+        document.getElementById('credits-modal').classList.add('is-open');
+        document.body.classList.add('no-scroll');
+      });
+      document.getElementById('credits-close-btn').addEventListener('click', () => {
+        document.getElementById('credits-modal').classList.remove('is-open');
+        document.body.classList.remove('no-scroll');
+      });
+
+      // Escape key closes active overlays
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeMobileMenu();
+          closeCartDrawer();
+          if (document.getElementById('product-modal').classList.contains('is-open')) closeProductModal();
+          document.getElementById('credits-modal').classList.remove('is-open');
+          document.body.classList.remove('no-scroll');
+        }
+      });
+
+      initScrollStory();
+      initMagneticButtons();
+      initPreloader(playHeroSlatReveal);
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
